@@ -239,13 +239,14 @@ function iniciarApp() {
     <aside class="lateral">
       <a class="lateral__logo" href="#/painel"><img src="img/logo-escuro.png" alt="Ibiapaba Solar"></a>
       <nav class="menu">${itens.map(([k, t, h]) => `<a href="${h}" data-menu="${k}">${icone(k)}<span>${t}</span>${k === 'comercial' ? '<span class="badge oculto" id="badge-leads"></span>' : ''}</a>`).join('')}</nav>
-      <div class="lateral__rodape"><strong>${esc(estado.eu.nome)}</strong><span>${esc(ROTULOS.papel[estado.eu.papel] || estado.eu.papel)}</span><br><button id="sair">Sair</button></div>
+      <div class="lateral__rodape"><strong>${esc(estado.eu.nome)}</strong><span>${esc(ROTULOS.papel[estado.eu.papel] || estado.eu.papel)}</span><br><button id="sair">Sair</button><small class="versao" id="versao"></small></div>
     </aside>
     <main class="conteudo" id="conteudo"></main>
   </div>`;
   $('#sair').onclick = async () => { await api('/logout', { metodo: 'POST' }).catch(() => {}); estado.eu = null; desenharLogin(); };
   $('#abrir-menu').onclick = () => $('.lateral').classList.toggle('aberta');
   atualizarBadge();
+  api('/versao').then((v) => { const e = $('#versao'); if (e) e.textContent = `Versão ${v.versao}`; }).catch(() => {});
   navegar();
 }
 

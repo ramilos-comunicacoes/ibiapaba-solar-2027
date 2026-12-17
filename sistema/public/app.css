@@ -93,6 +93,7 @@ a { color: inherit; }
 .menu .badge { margin-left: auto; background: var(--laranja); color: var(--navy); border-radius: 99px; font-size: .72rem; font-weight: 800; padding: 1px 8px; }
 .lateral__rodape { margin-top: auto; padding: 14px; border-radius: 12px; background: var(--navy-2); font-size: .85rem; }
 .lateral__rodape strong { display: block; }
+.lateral__rodape .versao { display: block; margin-top: 10px; opacity: .45; font-size: .72rem; }
 .lateral__rodape span { color: rgba(255,255,255,.6); }
 .lateral__rodape button { margin-top: 10px; background: none; border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
 .lateral__rodape button:hover { border-color: var(--laranja); color: var(--laranja); }
