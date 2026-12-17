@@ -1,0 +1,13 @@
+{
+  "name": "ibiapaba-solar-gestao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema interno de gestão da Associação Ibiapaba Solar: associados, usinas, rateio, cobranças, funil e assembleias.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

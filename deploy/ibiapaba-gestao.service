@@ -1,0 +1,24 @@
+# systemd: mantém o sistema rodando e reinicia se cair ou se a VPS reiniciar.
+# Copie para /etc/systemd/system/ e rode: sudo systemctl enable --now ibiapaba-gestao
+[Unit]
+Description=Sistema de Gestao Ibiapaba Solar
+After=network.target
+
+[Service]
+Type=simple
+User=ibiapaba
+WorkingDirectory=/opt/ibiapaba-solar/sistema
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=PORTA=3080
+Environment=IBI_HTTPS=1
+Environment=IBI_DADOS=/var/lib/ibiapaba-solar
+Environment=IBI_ORIGENS_SITE=https://SEU-NOME.duckdns.org,https://ibiapabasolar.nabio.pro
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ibiapaba-solar
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

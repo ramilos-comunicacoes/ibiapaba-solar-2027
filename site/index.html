@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibiapaba Solar</title>
+    <meta name="description" content="Economize até 20% na conta de energia com energia solar compartilhada na Serra da Ibiapaba. Sem placas, sem obras, sem taxa de entrada.">
+    <meta name="theme-color" content="#0B1F33">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="icon" href="static/images/favicon.png" type="image/png">
+</head>
+<body>
+
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <a href="index.html" class="topbar__logo">
+                <img src="static/images/logo-dark.png" alt="Ibiapaba Solar">
+            </a>
+            <nav class="topbar__links" aria-label="Principal">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#area-atuacao">Cidades</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#faq">Dúvidas</a>
+            </nav>
+            <a href="#contato" class="btn btn--sun topbar__cta">Quero me associar</a>
+            <button class="topbar__menu" id="hamburger" aria-label="Abrir menu" aria-controls="mobile-menu">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-menu">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#area-atuacao">Cidades</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato" class="btn btn--sun">Quero me associar</a>
+    </div>
+
+    <main>
+
+        <!-- ============ HERO: a Serra ao amanhecer ============ -->
+        <section class="hero">
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <p class="hero__tag"><span class="pulse-dot"></span> Energia solar compartilhada na Ibiapaba</p>
+                    <h1 class="hero__title" data-split>A energia do sol da Serra, direto na sua conta.</h1>
+                    <p class="hero__lead load-in" style="--d:.55s">
+                        Nossa usina solar na Ibiapaba gera energia limpa e você recebe o desconto todo mês.
+                        Até 20% a menos na conta de luz, sem instalar nenhuma placa.
+                    </p>
+                    <div class="hero__actions load-in" style="--d:.7s">
+                        <a href="#simulador" class="btn btn--ink btn--shine">Calcular minha economia</a>
+                        <a href="#como-funciona" class="btn btn--line">Como funciona</a>
+                    </div>
+                    <ul class="hero__facts load-in" style="--d:.85s">
+                        <li>Sem taxa de entrada</li>
+                        <li>Sem obras</li>
+                        <li>Continua com a Enel</li>
+                    </ul>
+                </div>
+
+                <!-- Fatura de exemplo -->
+                <aside class="bill load-in" style="--d:1s" aria-label="Exemplo de economia">
+                    <div class="bill__head">
+                        <span class="bill__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>
+                        </span>
+                        <div>
+                            <strong>Conta de luz</strong>
+                            <span>Exemplo com 20% de desconto</span>
+                        </div>
+                    </div>
+                    <div class="bill__row">
+                        <span>Antes</span>
+                        <s>R$ 500,00</s>
+                    </div>
+                    <div class="bill__row bill__row--new">
+                        <span>Com a Ibiapaba Solar</span>
+                        <strong>R$ <span data-count="400" data-from="500" data-dec="2">500,00</span></strong>
+                    </div>
+                    <div class="bill__bar" aria-hidden="true"><i></i></div>
+                    <div class="bill__save">
+                        <span>Economia no ano</span>
+                        <strong>R$ <span data-count="1200" data-dec="2">0,00</span></strong>
+                    </div>
+                </aside>
+            </div>
+
+            <svg class="hero__serra" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <!-- sol nascendo -->
+                <g class="hero__sol">
+                    <g class="hero__sol-rise">
+                        <g class="hero__raios" stroke="#F2B630" stroke-width="6" stroke-linecap="round">
+                            <line x1="0" y1="-118" x2="0" y2="-150"/><line x1="0" y1="118" x2="0" y2="150"/>
+                            <line x1="-118" y1="0" x2="-150" y2="0"/><line x1="118" y1="0" x2="150" y2="0"/>
+                            <line x1="83" y1="83" x2="106" y2="106"/><line x1="-83" y1="-83" x2="-106" y2="-106"/>
+                            <line x1="83" y1="-83" x2="106" y2="-106"/><line x1="-83" y1="83" x2="-106" y2="106"/>
+                        </g>
+                        <circle class="hero__halo" r="104" fill="#F2B630" opacity=".25"/>
+                        <circle r="92" fill="#F2B630"/>
+                    </g>
+                </g>
+                <!-- nuvens -->
+                <g class="nuvem nuvem--1" fill="#fff" opacity=".85">
+                    <ellipse cx="0" cy="170" rx="70" ry="14"/><ellipse cx="30" cy="160" rx="40" ry="14"/>
+                </g>
+                <g class="nuvem nuvem--2" fill="#fff" opacity=".7">
+                    <ellipse cx="0" cy="140" rx="90" ry="12"/><ellipse cx="-24" cy="131" rx="46" ry="12"/>
+                </g>
+                <g class="nuvem nuvem--3" fill="#fff" opacity=".6">
+                    <ellipse cx="0" cy="190" rx="60" ry="10"/>
+                </g>
+                <!-- camada distante: o paredão visto do sertão -->
+                <path class="camada" data-depth="0.06" fill="#B9CFC4" d="M0 350 L190 344 L280 300 L340 252 L400 232 L620 228 L840 222 L1060 230 L1280 220 L1440 224 L1440 440 L0 440 Z"/>
+                <!-- encosta + usina -->
+                <g class="camada" data-depth="0.11">
+                    <path fill="#5E8E76" d="M0 372 L170 366 L250 350 L310 312 L360 280 L420 268 L600 266 L800 262 L1000 268 L1220 260 L1440 264 L1440 440 L0 440 Z"/>
+                    <g fill="#0B1F33">
+                        <path d="M690 264 l22 0 l-5 -8 l-22 0 Z"/>
+                        <path d="M718 264 l22 0 l-5 -8 l-22 0 Z"/>
+                        <path d="M746 264 l22 0 l-5 -8 l-22 0 Z"/>
+                        <path d="M774 264 l22 0 l-5 -8 l-22 0 Z"/>
+                        <path d="M802 264 l22 0 l-5 -8 l-22 0 Z"/>
+                    </g>
+                    <g class="brilho" fill="#FFE7A3">
+                        <circle cx="700" cy="259" r="2.5"/><circle cx="756" cy="259" r="2.5"/><circle cx="812" cy="259" r="2.5"/>
+                    </g>
+                </g>
+                <!-- primeiro plano + cidade -->
+                <g class="camada" data-depth="0.18">
+                    <path fill="#2F6B4F" d="M0 396 L220 390 L360 382 L470 340 L540 318 L680 312 L880 310 L1080 314 L1280 306 L1440 310 L1440 440 L0 440 Z"/>
+                    <path class="energia" d="M826 262 C 930 250, 1040 268, 1150 300" fill="none" stroke="#F2B630" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+                    <g fill="#0B1F33">
+                        <path d="M1150 312 v-14 l10 -9 l10 9 v14 z"/>
+                        <path d="M1176 312 v-18 l12 -10 l12 10 v18 z"/>
+                        <path d="M1206 312 v-12 l9 -8 l9 8 v12 z"/>
+                        <path d="M1230 310 v-16 l11 -9 l11 9 v16 z"/>
+                    </g>
+                    <g class="janelas" fill="#F2B630">
+                        <rect x="1157" y="302" width="6" height="5"/><rect x="1185" y="298" width="6" height="6"/>
+                        <rect x="1212" y="303" width="6" height="5"/><rect x="1238" y="299" width="6" height="5"/>
+                    </g>
+                </g>
+                <path fill="#0B1F33" d="M0 420 L0 408 L260 404 L520 400 L760 404 L1000 398 L1240 402 L1440 398 L1440 420 Z"/>
+            </svg>
+        </section>
+
+        <!-- ============ Faixa de cidades ============ -->
+        <div class="marquee" aria-label="Cidades atendidas">
+            <div class="marquee__track">
+                <span>Tianguá</span><span>Viçosa do Ceará</span><span>Ubajara</span><span>Ibiapina</span><span>São Benedito</span><span>Carnaubal</span><span>Guaraciaba do Norte</span><span>Croatá</span>
+                <span aria-hidden="true">Tianguá</span><span aria-hidden="true">Viçosa do Ceará</span><span aria-hidden="true">Ubajara</span><span aria-hidden="true">Ibiapina</span><span aria-hidden="true">São Benedito</span><span aria-hidden="true">Carnaubal</span><span aria-hidden="true">Guaraciaba do Norte</span><span aria-hidden="true">Croatá</span>
+            </div>
+        </div>
+
+        <!-- ============ Números ============ -->
+        <section class="stats-wrap">
+            <div class="container stats">
+                <div class="stat" data-reveal style="--d:0s">
+                    <strong><small>até</small> <span data-count="20">0</span>%</strong>
+                    <span>de desconto na conta de luz</span>
+                </div>
+                <div class="stat" data-reveal style="--d:.1s">
+                    <strong><span data-count="8">0</span></strong>
+                    <span>cidades atendidas na Serra</span>
+                </div>
+                <div class="stat" data-reveal style="--d:.2s">
+                    <strong>R$ 0</strong>
+                    <span>de taxa de entrada</span>
+                </div>
+                <div class="stat" data-reveal style="--d:.3s">
+                    <strong><span data-count="100">0</span>%</strong>
+                    <span>energia solar renovável</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Como funciona ============ -->
+        <section id="como-funciona" class="section">
+            <div class="container">
+                <div class="section__head" data-reveal>
+                    <h2 class="title">Como funciona</h2>
+                    <p class="lead">É geração compartilhada: a usina produz, a Enel entrega, você paga menos.</p>
+                </div>
+
+                <!-- Diagrama do caminho da energia -->
+                <div class="flow" data-reveal>
+                    <svg class="flow__svg" viewBox="0 0 1000 160" aria-hidden="true">
+                        <path id="flow-line" d="M110 80 H890" stroke="#5E8E76" stroke-width="3" stroke-dasharray="6 10" class="flow__line" fill="none"/>
+                        <g class="flow__pulses">
+                            <circle r="14" fill="#F2B630" opacity=".25"><animateMotion dur="3.2s" repeatCount="indefinite" path="M110 80 H890"/></circle>
+                            <circle r="7" fill="#F2B630"><animateMotion dur="3.2s" repeatCount="indefinite" path="M110 80 H890"/></circle>
+                            <circle r="7" fill="#F2B630"><animateMotion dur="3.2s" begin="1.06s" repeatCount="indefinite" path="M110 80 H890"/></circle>
+                            <circle r="7" fill="#F2B630"><animateMotion dur="3.2s" begin="2.13s" repeatCount="indefinite" path="M110 80 H890"/></circle>
+                        </g>
+                        <!-- nós -->
+                        <g transform="translate(110 80)">
+                            <circle r="56" fill="#fff" stroke="#0B1F33" stroke-width="3"/>
+                            <g class="giro" stroke="#F2B630" stroke-width="5" stroke-linecap="round">
+                                <line x1="0" y1="-24" x2="0" y2="-34"/><line x1="0" y1="24" x2="0" y2="34"/>
+                                <line x1="-24" y1="0" x2="-34" y2="0"/><line x1="24" y1="0" x2="34" y2="0"/>
+                                <line x1="17" y1="17" x2="24" y2="24"/><line x1="-17" y1="-17" x2="-24" y2="-24"/>
+                                <line x1="17" y1="-17" x2="24" y2="-24"/><line x1="-17" y1="17" x2="-24" y2="24"/>
+                            </g>
+                            <circle r="16" fill="#F2B630"/>
+                        </g>
+                        <g transform="translate(370 80)">
+                            <circle r="56" fill="#fff" stroke="#0B1F33" stroke-width="3"/>
+                            <path d="M-30 12 L20 12 L32 -14 L-18 -14 Z" fill="#0B1F33"/>
+                            <path d="M-13 12 L-1 -14 M4 12 L16 -14 M-24 -1 L26 -1" stroke="#fff" stroke-width="2"/>
+                            <path d="M-2 12 V30 M-12 30 H8" stroke="#0B1F33" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <g transform="translate(630 80)">
+                            <circle r="56" fill="#fff" stroke="#0B1F33" stroke-width="3"/>
+                            <path d="M-16 32 L-5 -30 H5 L16 32 M-22 -16 H22 M-12 2 H12 M-16 32 L8 2 M16 32 L-8 2 M-5 -30 L8 -16 M5 -30 L-8 -16" stroke="#0B1F33" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <g transform="translate(890 80)">
+                            <circle r="56" fill="#fff" stroke="#0B1F33" stroke-width="3"/>
+                            <path d="M-26 4 L0 -22 L26 4 V30 H-26 Z" fill="none" stroke="#0B1F33" stroke-width="4" stroke-linejoin="round"/>
+                            <rect class="flow__janela" x="-8" y="6" width="16" height="14" rx="2" fill="#F2B630"/>
+                        </g>
+                    </svg>
+                    <ul class="flow__labels">
+                        <li>Sol da Serra</li>
+                        <li>Nossa usina</li>
+                        <li>Rede da Enel</li>
+                        <li>Sua casa</li>
+                    </ul>
+                </div>
+
+                <ol class="steps">
+                    <li class="step" data-reveal style="--d:0s">
+                        <span class="step__num">1</span>
+                        <h3>Você se associa</h3>
+                        <p>Adesão 100% digital, sem taxa de entrada, sem obras e sem burocracia.</p>
+                    </li>
+                    <li class="step" data-reveal style="--d:.15s">
+                        <span class="step__num">2</span>
+                        <h3>A usina gera</h3>
+                        <p>Nossa usina na Serra produz energia limpa e injeta na rede da distribuidora.</p>
+                    </li>
+                    <li class="step" data-reveal style="--d:.3s">
+                        <span class="step__num">3</span>
+                        <h3>Sua conta cai</h3>
+                        <p>Os créditos abatem o seu consumo. Até 20% de economia, todo mês.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Benefícios ============ -->
+        <section id="beneficios" class="section section--ink">
+            <div class="container">
+                <div class="benefits__head" data-reveal>
+                    <h2 class="title">Por que a Ibiapaba Solar</h2>
+                    <p class="lead">Feita para quem quer pagar menos sem mexer em nada da casa.</p>
+                </div>
+                <div class="benefits">
+                    <article class="benefit spot" data-reveal style="--d:0s">
+                        <span class="benefit__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 17.5c-1.2-1.6-3-2.5-5-2.5-3 0-5 1.6-5 4s2 3.3 5 4 5 1.8 5 4.3-2.2 4.2-5 4.2c-2.2 0-4.2-1-5.4-2.6M24 11.5v3.5M24 33v3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>Zero investimento</h3>
+                        <p>Nada de comprar painéis, inversores ou pagar manutenção. Você entra só para economizar, desde o primeiro mês.</p>
+                    </article>
+                    <article class="benefit spot" data-reveal style="--d:.1s">
+                        <span class="benefit__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48"><path d="M8 23 24 9l16 14v17H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m17 28 5 5 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>Sem obras</h3>
+                        <p>Serve para quem mora de aluguel, em apartamento ou tem telhado que não comporta placas. Ninguém mexe na sua casa.</p>
+                    </article>
+                    <article class="benefit spot" data-reveal style="--d:.2s">
+                        <span class="benefit__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48"><path d="M18 6v10M30 6v10M12 16h24v8a12 12 0 0 1-24 0zM24 36v7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>Mesma energia, mesma rede</h3>
+                        <p>A luz continua chegando pela Enel. Nenhuma mudança física, nenhuma interrupção, só o desconto no fim do mês.</p>
+                    </article>
+                    <article class="benefit spot" data-reveal style="--d:.3s">
+                        <span class="benefit__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48"><path d="M10 38C10 20 22 10 40 9c0 18-10 29-27 29" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10 38 28 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>Energia renovável</h3>
+                        <p>Você consome energia 100% solar gerada aqui na Serra e ajuda a evitar toneladas de CO₂ por ano.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Faixa de chamada ============ -->
+        <section class="cta-band">
+            <svg class="cta-band__sun" viewBox="-200 -200 400 400" aria-hidden="true">
+                <g class="giro-lento" stroke="#0B1F33" stroke-opacity=".12" stroke-width="10" stroke-linecap="round">
+                    <line x1="0" y1="-110" x2="0" y2="-190"/><line x1="0" y1="110" x2="0" y2="190"/>
+                    <line x1="-110" y1="0" x2="-190" y2="0"/><line x1="110" y1="0" x2="190" y2="0"/>
+                    <line x1="78" y1="78" x2="134" y2="134"/><line x1="-78" y1="-78" x2="-134" y2="-134"/>
+                    <line x1="78" y1="-78" x2="134" y2="-134"/><line x1="-78" y1="78" x2="-134" y2="134"/>
+                </g>
+                <circle r="86" fill="#0B1F33" fill-opacity=".08"/>
+            </svg>
+            <div class="container cta-band__inner" data-reveal>
+                <h2>Sem placa no telhado. Sem obra. Só desconto.</h2>
+                <a href="#simulador" class="btn btn--ink btn--shine">Simular minha economia</a>
+            </div>
+        </section>
+
+        <!-- ============ Área de Atuação ============ -->
+        <section id="area-atuacao" class="section">
+            <div class="container area">
+                <div class="area__text" data-reveal>
+                    <h2 class="title">Presente em toda a Serra</h2>
+                    <p class="lead">Moradores e empresas destas oito cidades já podem economizar. Toque na sua cidade e fale com a gente no WhatsApp.</p>
+
+                    <div class="cities">
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Tiangu%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="tiangua">Tianguá</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Vi%C3%A7osa%20do%20Cear%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="vicosa">Viçosa do Ceará</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Ubajara%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="ubajara">Ubajara</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Ibiapina%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="ibiapina">Ibiapina</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20S%C3%A3o%20Benedito%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="saobenedito">São Benedito</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Carnaubal%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="carnaubal">Carnaubal</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Guaraciaba%20do%20Norte%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="guaraciaba">Guaraciaba do Norte</a>
+                        <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Sou%20de%20Croat%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="city-pill--dark" data-city="croata">Croatá</a>
+                    </div>
+                </div>
+                <div class="area__map" data-reveal style="--d:.15s">
+                    <div class="area__glow" aria-hidden="true"></div>
+                    <div id="ibiapaba-map-3d"></div>
+                    <p class="area__hint">Passe o mouse ou toque no mapa</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Simulador ============ -->
+        <section id="simulador" class="section section--mist">
+            <div class="container split">
+                <div data-reveal>
+                    <h2 class="title">Quanto você economiza?</h2>
+                    <p class="lead">Arraste ou digite o valor médio da sua conta de luz. O resultado aparece na hora.</p>
+
+                    <form id="calc-form" class="calc">
+                        <label class="field__label" for="calc-bill">Valor médio da conta</label>
+                        <div class="calc__money">
+                            <span>R$</span>
+                            <input type="number" id="calc-bill" class="calc__input" value="500" min="100" max="20000" step="10" inputmode="decimal">
+                        </div>
+                        <input type="range" id="calc-range" class="calc__range" min="100" max="5000" step="10" value="500" aria-label="Valor médio da conta">
+                        <div class="calc__scale" aria-hidden="true"><span>R$ 100</span><span>R$ 5.000</span></div>
+                    </form>
+                    <p class="note">Estimativa com o desconto máximo de 20%. O desconto real depende do seu perfil de consumo e da disponibilidade da usina.</p>
+                </div>
+
+                <div class="panel result-panel" data-reveal style="--d:.15s" aria-live="polite">
+                    <div class="result-main">
+                        <span class="result__label">Você economiza por mês</span>
+                        <span class="result__big">R$ <span id="res-monthly">100,00</span></span>
+                    </div>
+
+                    <div class="compare">
+                        <div class="compare__row">
+                            <span>Conta atual</span>
+                            <strong>R$ <span id="res-before">500,00</span></strong>
+                        </div>
+                        <div class="compare__bar"><i style="width:100%"></i></div>
+                        <div class="compare__row">
+                            <span>Com a Ibiapaba Solar</span>
+                            <strong>R$ <span id="res-after">400,00</span></strong>
+                        </div>
+                        <div class="compare__bar compare__bar--new"><i></i></div>
+                    </div>
+
+                    <div class="result-year">
+                        <span>Em um ano</span>
+                        <strong>R$ <span id="res-yearly">1.200,00</span></strong>
+                    </div>
+
+                    <a href="#contato" class="btn btn--sun btn--full btn--shine">Quero essa economia</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section id="faq" class="section">
+            <div class="container faq">
+                <h2 class="title" data-reveal>Dúvidas frequentes</h2>
+                <div class="faq-list" data-reveal style="--d:.1s">
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">Preciso fazer alguma obra em casa?</button>
+                        <div class="faq-answer">Não. A energia é gerada na nossa usina e injetada direto na rede da concessionária. Você não compra nem instala nada.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">Vou receber duas faturas?</button>
+                        <div class="faq-answer">Sim. A fatura da Enel, só com as taxas mínimas obrigatórias, e a fatura da Ibiapaba Solar, com o desconto aplicado sobre a energia injetada. Somadas, ficam menores que a sua conta antiga.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">Existe multa de fidelidade?</button>
+                        <div class="faq-answer">Não cobramos multas abusivas. Você pode pedir o cancelamento quando quiser, com aviso prévio para a transferência dos créditos.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Contato ============ -->
+        <section id="contato" class="section section--ink contato">
+            <svg class="contato__raios" viewBox="-200 -200 400 400" aria-hidden="true">
+                <g class="giro-lento" stroke="#F2B630" stroke-opacity=".14" stroke-width="8" stroke-linecap="round">
+                    <line x1="0" y1="-110" x2="0" y2="-190"/><line x1="0" y1="110" x2="0" y2="190"/>
+                    <line x1="-110" y1="0" x2="-190" y2="0"/><line x1="110" y1="0" x2="190" y2="0"/>
+                    <line x1="78" y1="78" x2="134" y2="134"/><line x1="-78" y1="-78" x2="-134" y2="-134"/>
+                    <line x1="78" y1="-78" x2="134" y2="-134"/><line x1="-78" y1="78" x2="-134" y2="134"/>
+                </g>
+                <circle r="86" fill="#F2B630" fill-opacity=".1"/>
+            </svg>
+            <div class="container split">
+                <div data-reveal>
+                    <h2 class="title">Vamos começar</h2>
+                    <p class="lead">Preencha seus dados e um especialista continua a conversa com você no WhatsApp.</p>
+                    <ul class="contact-direct">
+                        <li><a href="https://wa.me/558896931114" target="_blank" rel="noopener">WhatsApp (88) 9693-1114</a></li>
+                        <li><a href="https://wa.me/5588999962617" target="_blank" rel="noopener">WhatsApp (88) 99996-2617</a></li>
+                        <li><a href="mailto:associacaoibiapabasolar@gmail.com">associacaoibiapabasolar@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="panel" data-reveal style="--d:.15s">
+                    <form id="contact-form" action="/contato/enviar/" method="POST">
+                        <label class="field__label" for="id_name">Nome completo</label>
+                        <input type="text" name="name" id="id_name" class="field" autocomplete="name" required>
+
+                        <label class="field__label" for="id_whatsapp">WhatsApp</label>
+                        <input type="tel" name="whatsapp" id="id_whatsapp" class="field" placeholder="(88) 90000-0000" autocomplete="tel" required>
+
+                        <div class="field-row">
+                            <div>
+                                <label class="field__label" for="id_city">Cidade</label>
+                                <input type="text" name="city" id="id_city" class="field" required>
+                            </div>
+                            <div>
+                                <label class="field__label" for="id_bill_value">Conta média (R$)</label>
+                                <input type="number" name="bill_value" id="id_bill_value" class="field" required min="300" step="0.01" inputmode="decimal">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn--sun btn--full btn--shine" id="btn-submit">Falar com um especialista</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <svg class="footer__serra" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#EEF3EF" d="M0 60 V44 L190 42 L280 30 L340 16 L400 10 L620 9 L840 7 L1060 10 L1280 6 L1440 8 V60 Z"/>
+        </svg>
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <img src="static/images/logo-dark.png" alt="Ibiapaba Solar">
+                <p>Energia limpa e mais barata para quem vive na Serra da Ibiapaba.</p>
+            </div>
+            <div>
+                <h4>Navegue</h4>
+                <ul>
+                    <li><a href="#como-funciona">Como funciona</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#simulador">Simulador</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="https://wa.me/558896931114" target="_blank" rel="noopener">(88) 9693-1114</a></li>
+                    <li><a href="https://wa.me/5588999962617" target="_blank" rel="noopener">(88) 99996-2617</a></li>
+                    <li><a href="mailto:associacaoibiapabasolar@gmail.com">associacaoibiapabasolar@gmail.com</a></li>
+                    <li><a href="https://instagram.com/ibi.solar" target="_blank" rel="noopener">Instagram @ibi.solar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 Ibiapaba Solar. Todos os direitos reservados.</p>
+            <p>Desenvolvido por <a href="https://nabio.pro" target="_blank" rel="noopener">nabio.pro</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/558896931114?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Ibiapaba%20Solar." target="_blank" rel="noopener" class="floating-wa" aria-label="Conversar no WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.930A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.560 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+        </svg>
+    </a>
+
+    <!-- O simulador agora calcula na própria página (static/js/efeitos.js). -->
+    <script id="app-config" type="application/json">
+        {
+            "contactApiUrl": "/contato/enviar/",
+            "whatsappNumber": "558896931114"
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="static/js/mapa.js" defer></script>
+    <script src="static/js/main.js"></script>
+    <script src="static/js/efeitos.js"></script>
+</body>
+</html>

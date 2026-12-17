@@ -1,0 +1,33 @@
+# Caddy: serve o site e o sistema com HTTPS automático (Let's Encrypt).
+# Troque SEU-NOME pelo subdomínio escolhido no DuckDNS (ou pelo domínio próprio).
+
+SEU-NOME.duckdns.org {
+	encode gzip
+	root * /opt/ibiapaba-solar/site
+
+	# O formulário de contato do site cai direto no funil comercial do sistema.
+	handle /contato/enviar/* {
+		rewrite * /api/publico/interesse
+		reverse_proxy 127.0.0.1:3080
+	}
+	handle /contato/enviar {
+		rewrite * /api/publico/interesse
+		reverse_proxy 127.0.0.1:3080
+	}
+
+	# Cópias do site antigo ficam no repositório, mas não são publicadas.
+	@originais path /index.original.html /static/css/main.original.css
+	handle @originais {
+		respond 404
+	}
+
+	handle {
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+}
+
+gestao.SEU-NOME.duckdns.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:3080
+}

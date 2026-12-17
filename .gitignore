@@ -1,0 +1,10 @@
+# Banco de dados e senha de primeiro acesso: dados pessoais dos associados, nunca vão para o Git.
+sistema/dados/
+*.db
+*.db-wal
+*.db-shm
+PRIMEIRO_ACESSO.txt
+.env
+*.env
+node_modules/
+.claude/settings.local.json
