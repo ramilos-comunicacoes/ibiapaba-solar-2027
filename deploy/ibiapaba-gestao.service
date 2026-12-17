@@ -14,7 +14,7 @@ RestartSec=3
 Environment=PORTA=3080
 Environment=IBI_HTTPS=1
 Environment=IBI_DADOS=/var/lib/ibiapaba-solar
-Environment=IBI_ORIGENS_SITE=https://SEU-NOME.duckdns.org,https://ibiapabasolar.nabio.pro
+Environment=IBI_ORIGENS_SITE=https://ibiapabasolar.duckdns.org,https://ibiapabasolar.nabio.pro
 NoNewPrivileges=true
 ProtectSystem=strict
 ReadWritePaths=/var/lib/ibiapaba-solar

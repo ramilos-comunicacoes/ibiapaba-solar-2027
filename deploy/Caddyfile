@@ -1,7 +1,8 @@
+# Use este arquivo só se a VPS NÃO tiver nginx. Com nginx, use nginx-ibiapaba.conf e instalar.sh.
 # Caddy: serve o site e o sistema com HTTPS automático (Let's Encrypt).
-# Troque SEU-NOME pelo subdomínio escolhido no DuckDNS (ou pelo domínio próprio).
+# Troque ibiapabasolar pelo subdomínio escolhido no DuckDNS (ou pelo domínio próprio).
 
-SEU-NOME.duckdns.org {
+ibiapabasolar.duckdns.org {
 	encode gzip
 	root * /opt/ibiapaba-solar/site
 
@@ -27,7 +28,7 @@ SEU-NOME.duckdns.org {
 	}
 }
 
-gestao.SEU-NOME.duckdns.org {
+gestao.ibiapabasolar.duckdns.org {
 	encode gzip
 	reverse_proxy 127.0.0.1:3080
 }

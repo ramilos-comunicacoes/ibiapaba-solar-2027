@@ -75,34 +75,20 @@ O formulário do site usa `POST /api/publico/interesse`, que não precisa de cha
 
 ---
 
-## Colocar na VPS (Ubuntu/Debian)
+## Colocar na VPS (Ubuntu com nginx)
 
-Os arquivos estão em `deploy/`. Resumo:
+A VPS já tem outros sites no nginx, então o sistema entra como mais um, sem mexer nos outros. Conecte por SSH e rode:
 
 ```bash
-# 1. Node 22 e Caddy (o Caddy cuida do HTTPS sozinho)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash -
-sudo apt install -y nodejs caddy sqlite3
-
-# 2. Código e usuário próprio
-sudo useradd --system --home /opt/ibiapaba-solar ibiapaba
 sudo git clone https://github.com/ramilos-comunicacoes/ibiapaba-solar-2027.git /opt/ibiapaba-solar
-sudo mkdir -p /var/lib/ibiapaba-solar && sudo chown ibiapaba /var/lib/ibiapaba-solar
-
-# 3. Sistema como serviço (edite SEU-NOME no arquivo antes)
-sudo cp /opt/ibiapaba-solar/deploy/ibiapaba-gestao.service /etc/systemd/system/
-sudo systemctl enable --now ibiapaba-gestao
-sudo cat /var/lib/ibiapaba-solar/PRIMEIRO_ACESSO.txt
-
-# 4. Site e sistema com HTTPS (edite SEU-NOME no arquivo antes)
-sudo cp /opt/ibiapaba-solar/deploy/Caddyfile /etc/caddy/Caddyfile
-sudo systemctl reload caddy
-
-# 5. Backup diário do banco
-sudo crontab -e   # adicione: 0 3 * * * /opt/ibiapaba-solar/deploy/backup.sh
+sudo bash /opt/ibiapaba-solar/deploy/instalar.sh
 ```
 
-As portas 80 e 443 precisam estar abertas no firewall da VPS. A porta 3080 **não** deve ficar aberta para a internet: só o Caddy fala com ela.
+O script instala o Node 22, cria o serviço `ibiapaba-gestao`, adiciona os dois sites no nginx, pede o certificado HTTPS (o certbot pergunta um e-mail para avisos) e agenda o backup diário. No fim, ele mostra o login do primeiro acesso.
+
+**Para atualizar** depois de mudanças no GitHub, rode o mesmo comando `sudo bash /opt/ibiapaba-solar/deploy/instalar.sh`.
+
+A porta 3080 **não** deve ficar aberta para a internet: só o nginx fala com ela. Se a VPS não tiver nginx, use `deploy/Caddyfile` no lugar.
 
 ### Domínio grátis (DuckDNS)
 
