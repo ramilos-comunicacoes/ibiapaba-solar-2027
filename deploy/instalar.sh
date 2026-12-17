@@ -44,11 +44,17 @@ sleep 2
 systemctl is-active --quiet ibiapaba-gestao || { journalctl -u ibiapaba-gestao -n 30 --no-pager; exit 1; }
 
 echo "== nginx"
-if [ ! -f /etc/nginx/sites-available/ibiapaba ]; then
+# Na primeira vez copia o arquivo; depois que o certbot acrescenta o HTTPS, não sobrescreve.
+if [ ! -f /etc/nginx/sites-available/ibiapaba ] || ! grep -q "managed by Certbot" /etc/nginx/sites-available/ibiapaba; then
   cp "$APP/deploy/nginx-ibiapaba.conf" /etc/nginx/sites-available/ibiapaba
-  ln -sf /etc/nginx/sites-available/ibiapaba /etc/nginx/sites-enabled/ibiapaba
 fi
-nginx -t
+ln -sf /etc/nginx/sites-available/ibiapaba /etc/nginx/sites-enabled/ibiapaba
+if ! nginx -t; then
+  # Tira a configuração com problema para não derrubar os outros sites da VPS.
+  rm -f /etc/nginx/sites-enabled/ibiapaba
+  echo "A configuração do nginx deu erro e foi desativada. Os outros sites continuam normais."
+  exit 1
+fi
 systemctl reload nginx
 
 echo "== HTTPS (Let's Encrypt)"
