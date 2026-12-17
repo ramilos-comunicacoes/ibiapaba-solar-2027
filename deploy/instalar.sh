@@ -26,7 +26,9 @@ if [ $precisa_node = 1 ]; then
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y nodejs
 fi
-apt-get install -y git sqlite3 certbot python3-certbot-nginx >/dev/null
+faltam=""
+for p in git sqlite3 certbot python3-certbot-nginx curl; do dpkg -s "$p" >/dev/null 2>&1 || faltam="$faltam $p"; done
+[ -z "$faltam" ] || apt-get install -y $faltam >/dev/null
 node -v
 
 echo "== Código"
@@ -40,7 +42,9 @@ systemctl daemon-reload
 systemctl enable ibiapaba-gestao >/dev/null
 systemctl restart ibiapaba-gestao
 sleep 2
-systemctl is-active --quiet ibiapaba-gestao || { journalctl -u ibiapaba-gestao -n 30 --no-pager; exit 1; }
+for i in 1 2 3 4 5; do curl -fsS -o /dev/null "http://127.0.0.1:$PORTA/api/versao" && break; sleep 2; done
+systemctl is-active --quiet ibiapaba-gestao && curl -fsS -o /dev/null "http://127.0.0.1:$PORTA/api/versao" \
+  || { journalctl -u ibiapaba-gestao -n 30 --no-pager; exit 1; }
 
 echo "== nginx"
 # Na primeira vez copia o arquivo; depois que o certbot acrescenta o HTTPS, não sobrescreve.
@@ -60,6 +64,11 @@ echo "== HTTPS (Let's Encrypt)"
 if [ ! -d "/etc/letsencrypt/live/$DOMINIO" ]; then
   certbot --nginx -d "$DOMINIO" -d "gestao.$DOMINIO" --redirect
 fi
+
+echo "== Atualização automática (a cada 2 minutos puxa o GitHub)"
+cp "$APP/deploy/ibiapaba-atualizar.service" "$APP/deploy/ibiapaba-atualizar.timer" /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now ibiapaba-atualizar.timer >/dev/null
 
 echo "== Backup diário"
 ( crontab -l 2>/dev/null | grep -v ibiapaba-solar/deploy/backup.sh; echo "0 3 * * * $APP/deploy/backup.sh" ) | crontab -

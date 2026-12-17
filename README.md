@@ -94,7 +94,11 @@ sudo bash /opt/ibiapaba-solar/deploy/admin.sh
 
 A senha é digitada sem aparecer na tela e nunca fica gravada no GitHub. O mesmo comando serve para recuperar o acesso se a senha for esquecida.
 
-**Para atualizar** depois de mudanças no GitHub, rode o mesmo comando `sudo bash /opt/ibiapaba-solar/deploy/instalar.sh`.
+**Atualização automática:** a VPS confere o GitHub a cada 2 minutos. Quando há commit novo na `main`, ela baixa, reinstala e reinicia o sistema sozinha. Para conferir a versão no ar, abra https://gestao.ibiapabasolar.duckdns.org/api/versao. Para ver o histórico das atualizações:
+
+```bash
+journalctl -u ibiapaba-atualizar -n 50
+```
 
 A porta 3080 **não** deve ficar aberta para a internet: só o nginx fala com ela. Se a VPS não tiver nginx, use `deploy/Caddyfile` no lugar.
 

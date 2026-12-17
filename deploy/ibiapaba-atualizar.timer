@@ -1,0 +1,10 @@
+[Unit]
+Description=Confere o GitHub a cada 2 minutos
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=ibiapaba-atualizar.service
+
+[Install]
+WantedBy=timers.target

@@ -213,7 +213,24 @@ const limpaAssoc = (b) => {
 // Atrás do Caddy/Nginx com HTTPS, o cookie só trafega cifrado.
 const cookieSeguro = (req) => (req.headers['x-forwarded-proto'] === 'https' || process.env.IBI_HTTPS === '1' ? '; Secure' : '');
 
+// Versão em produção: o commit do Git lido direto dos arquivos (o usuário do serviço não roda git).
+function versaoGit() {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, '..', '..', '.git');
+  try {
+    const head = fs.readFileSync(path.join(dir, 'HEAD'), 'utf8').trim();
+    if (!head.startsWith('ref: ')) return head.slice(0, 7);
+    const ref = head.slice(5);
+    try { return fs.readFileSync(path.join(dir, ref), 'utf8').trim().slice(0, 7); } catch {}
+    const linha = fs.readFileSync(path.join(dir, 'packed-refs'), 'utf8').split('\n').find((l) => l.endsWith(' ' + ref));
+    return linha ? linha.slice(0, 7) : 'desconhecida';
+  } catch { return 'desconhecida'; }
+}
+const VERSAO = { versao: versaoGit(), iniciado_em: new Date().toISOString() };
+
 const rotas = [
+  { m: 'GET', p: '/api/versao', publico: true, doc: 'Versão (commit) em execução e quando o servidor iniciou.', h: () => VERSAO },
   /* ---- sessão ---- */
   { m: 'POST', p: '/api/login', publico: true, doc: 'Entrar com e-mail e senha. Cria o cookie de sessão.',
     h: ({ body, req, res }) => {
