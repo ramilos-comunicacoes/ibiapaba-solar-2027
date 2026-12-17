@@ -31,9 +31,8 @@ node -v
 
 echo "== Código"
 id ibiapaba >/dev/null 2>&1 || useradd --system --home "$APP" --shell /usr/sbin/nologin ibiapaba
-if [ -d "$APP/.git" ]; then git -C "$APP" pull --ff-only; else git clone "$REPO" "$APP"; fi
+if [ -d "$APP/.git" ]; then git -C "$APP" config core.fileMode false; git -C "$APP" pull --ff-only; else git clone "$REPO" "$APP"; fi
 mkdir -p "$DADOS" && chown ibiapaba "$DADOS" && chmod 700 "$DADOS"
-chmod +x "$APP"/deploy/*.sh
 
 echo "== Serviço do sistema"
 cp "$APP/deploy/ibiapaba-gestao.service" /etc/systemd/system/
