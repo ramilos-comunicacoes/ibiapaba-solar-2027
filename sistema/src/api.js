@@ -54,7 +54,11 @@ function traduzErroSql(e) {
     if (m.includes('usuarios.email')) return new Erro(409, 'Já existe um usuário com este e-mail.');
     return new Erro(409, 'Registro duplicado.');
   }
-  if (m.includes('CHECK')) return new Erro(400, 'Valor inválido em um dos campos.');
+  if (m.includes('CHECK')) {
+    // Mostra os valores aceitos (ajuda pessoas e agentes de IA a corrigir o pedido).
+    const regra = m.match(/CHECK constraint failed: (\w+) IN \(([^)]*)\)/);
+    return new Erro(400, regra ? `Valor inválido em "${regra[1]}". Aceitos: ${regra[2].replace(/'/g, '')}.` : 'Valor inválido em um dos campos.');
+  }
   if (m.includes('FOREIGN KEY')) return new Erro(400, 'Referência a um registro que não existe.');
   if (m.includes('NOT NULL')) return new Erro(400, 'Preencha os campos obrigatórios.');
   return null;
@@ -186,7 +190,12 @@ function painel() {
     FROM faturas WHERE status != 'cancelada' GROUP BY referencia ORDER BY referencia DESC LIMIT 6`).all().reverse();
   const unidades = db.prepare('SELECT COUNT(*) n FROM unidades WHERE ativa = 1').get().n;
   const atividades = db.prepare('SELECT * FROM atividades ORDER BY id DESC LIMIT 8').all();
-  return { referencia: ref, usinas, associados: assoc, unidades, funil, faturamento: { referencia: refFat, ...fat }, vencido, serie, atividades };
+  const tarefas = db.prepare(`SELECT COUNT(*) abertas, COALESCE(SUM(CASE WHEN prazo < ? THEN 1 ELSE 0 END),0) atrasadas FROM tarefas WHERE status != 'feito'`).get(hoje);
+  const fimSemana = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  const conteudos = db.prepare(`SELECT id, titulo, formato, status, publicar_em FROM conteudos
+    WHERE publicar_em IS NOT NULL AND substr(publicar_em,1,10) BETWEEN ? AND ? ORDER BY publicar_em`).all(hoje, fimSemana);
+  const retornos = db.prepare(`SELECT COUNT(*) n FROM leads WHERE proximo_contato IS NOT NULL AND proximo_contato <= ? AND etapa NOT IN ('convertido','perdido')`).get(hoje).n;
+  return { referencia: ref, usinas, associados: assoc, unidades, funil, faturamento: { referencia: refFat, ...fat }, vencido, serie, atividades, tarefas, conteudos, retornos };
 }
 
 /* ---------------- definição das rotas ---------------- */
@@ -194,7 +203,15 @@ function painel() {
 const ASSOC_CAMPOS = ['tipo_pessoa', 'nome', 'documento', 'email', 'telefone', 'cidade', 'endereco', 'categoria', 'status', 'data_admissao', 'observacoes'];
 const UC_CAMPOS = ['associado_id', 'numero_uc', 'titular', 'endereco', 'cidade', 'classe', 'consumo_medio_kwh', 'ativa'];
 const USINA_CAMPOS = ['nome', 'uc_geradora', 'potencia_kwp', 'geracao_media_kwh', 'cidade', 'endereco', 'data_conexao', 'status', 'observacoes'];
-const LEAD_CAMPOS = ['nome', 'telefone', 'email', 'cidade', 'valor_conta', 'etapa', 'origem', 'observacoes', 'associado_id'];
+const LEAD_CAMPOS = ['nome', 'telefone', 'email', 'cidade', 'valor_conta', 'etapa', 'origem', 'observacoes', 'associado_id', 'instagram', 'proximo_contato', 'responsavel'];
+const TAREFA_CAMPOS = ['titulo', 'descricao', 'area', 'status', 'prioridade', 'prazo', 'responsavel'];
+const CONTEUDO_CAMPOS = ['titulo', 'formato', 'canal', 'status', 'publicar_em', 'objetivo', 'roteiro', 'legenda', 'hashtags', 'link', 'observacoes'];
+// Os seis agentes do escritório de IA e o acesso de cada um.
+const AGENTES = [
+  ['tecnico', 'Agente Técnico', 'operador'], ['administrativo', 'Agente Administrativo', 'operador'],
+  ['financeiro', 'Agente Financeiro', 'operador'], ['comercial', 'Agente Comercial', 'operador'],
+  ['marketing', 'Agente de Marketing', 'operador'], ['desenvolvedor', 'Agente Desenvolvedor', 'leitura'],
+];
 const ASSEMB_CAMPOS = ['data', 'hora', 'hora_encerramento', 'tipo', 'assuntos_gerais'];
 const CONFIG_CAMPOS = Object.keys({
   razao_social: 1, nome_fantasia: 1, cnpj: 1, endereco_sede: 1, cidade_foro: 1, endereco_comercial: 1, telefone: 1, whatsapp: 1,
@@ -462,8 +479,30 @@ const rotas = [
     } },
 
   /* ---- funil comercial ---- */
-  { m: 'GET', p: '/api/leads', papel: 'leitura', doc: 'Listar interessados (funil comercial).',
-    h: () => db.prepare('SELECT * FROM leads ORDER BY atualizado_em DESC').all() },
+  { m: 'GET', p: '/api/leads', papel: 'leitura', doc: 'Listar interessados (funil comercial). Filtros: ?etapa=&busca=&retornar=1 (só quem tem próximo contato até hoje).',
+    h: ({ q }) => {
+      const hoje = new Date().toISOString().slice(0, 10);
+      const b = `%${q.busca || ''}%`;
+      return db.prepare(`SELECT l.*, (SELECT COUNT(*) FROM lead_interacoes i WHERE i.lead_id = l.id) interacoes,
+          (SELECT MAX(quando) FROM lead_interacoes i WHERE i.lead_id = l.id) ultimo_contato
+        FROM leads l
+        WHERE (? = '' OR l.etapa = ?)
+          AND (? = '' OR l.nome LIKE ? OR l.cidade LIKE ? OR l.telefone LIKE ? OR l.instagram LIKE ?)
+          AND (? = '' OR (l.proximo_contato IS NOT NULL AND l.proximo_contato <= ? AND l.etapa NOT IN ('convertido','perdido')))
+        ORDER BY l.atualizado_em DESC`).all(q.etapa || '', q.etapa || '', q.busca || '', b, b, b, b, q.retornar ? '1' : '', hoje);
+    } },
+  { m: 'GET', p: '/api/leads/:id/interacoes', papel: 'leitura', doc: 'Histórico de conversas com o interessado.',
+    h: ({ params }) => { buscar('leads', params.id); return db.prepare('SELECT * FROM lead_interacoes WHERE lead_id = ? ORDER BY quando DESC, id DESC').all(params.id); } },
+  { m: 'POST', p: '/api/leads/:id/interacoes', papel: 'operador', doc: 'Registrar conversa: { canal: whatsapp|instagram|telefone|presencial|email|outro, resumo, proximo_contato?: AAAA-MM-DD, etapa? }.',
+    h: ({ params, body, quem }) => tx(() => {
+      const l = buscar('leads', params.id);
+      if (!String(body.resumo || '').trim()) falha(400, 'Escreva um resumo da conversa.');
+      const id = inserir('lead_interacoes', ['lead_id', 'canal', 'resumo', 'autor'], { lead_id: l.id, canal: body.canal || 'whatsapp', resumo: String(body.resumo).trim(), autor: quem.nome });
+      const etapa = body.etapa || (l.etapa === 'novo' ? 'contato' : undefined);
+      atualizar('leads', ['etapa', 'proximo_contato'], l.id, { etapa, proximo_contato: body.proximo_contato }, ", atualizado_em = datetime('now','localtime')");
+      registrar(quem, 'conversa registrada', 'leads', l.id, l.nome);
+      return buscar('lead_interacoes', id);
+    }) },
   { m: 'POST', p: '/api/leads', papel: 'operador', doc: 'Cadastrar interessado.',
     h: ({ body, quem }) => {
       if (!String(body.nome || '').trim()) falha(400, 'Informe o nome.');
@@ -632,6 +671,68 @@ const rotas = [
       registrar(quem, body.ativo ? 'chave reativada' : 'chave revogada', 'api_chaves', params.id);
       return { ok: true };
     } },
+  { m: 'POST', p: '/api/chaves/escritorio', papel: 'admin', doc: 'Cria (ou recria) uma chave para cada agente do escritório de IA. Revoga as anteriores com o mesmo nome.',
+    h: ({ quem, req }) => tx(() => {
+      const chaves = {};
+      for (const [k, nome, papel] of AGENTES) {
+        db.prepare('UPDATE api_chaves SET ativo = 0 WHERE nome = ? AND ativo = 1').run(nome);
+        chaves[k] = auth.criarChaveApi(nome, papel).chave;
+      }
+      registrar(quem, 'chaves do escritório de IA criadas', 'api_chaves', null, AGENTES.map((a) => a[1]).join(', '));
+      const proto = req.headers['x-forwarded-proto'] || 'http';
+      return { url: `${proto}://${req.headers.host}`, chaves };
+    }) },
+
+  /* ---- tarefas do escritório ---- */
+  { m: 'GET', p: '/api/tarefas', papel: 'leitura', doc: 'Listar tarefas. Filtros: ?area=&status=&abertas=1 (tudo que não está feito)&atrasadas=1.',
+    h: ({ q }) => {
+      const hoje = new Date().toISOString().slice(0, 10);
+      return db.prepare(`SELECT * FROM tarefas
+        WHERE (? = '' OR area = ?) AND (? = '' OR status = ?) AND (? = '' OR status != 'feito')
+          AND (? = '' OR (prazo IS NOT NULL AND prazo < ? AND status != 'feito'))
+        ORDER BY CASE status WHEN 'feito' THEN 1 ELSE 0 END, CASE prioridade WHEN 'alta' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END,
+          COALESCE(prazo, '9999'), id DESC`).all(q.area || '', q.area || '', q.status || '', q.status || '', q.abertas ? '1' : '', q.atrasadas ? '1' : '', hoje);
+    } },
+  { m: 'POST', p: '/api/tarefas', papel: 'operador', doc: 'Criar tarefa: { titulo, descricao, area: diretoria|administrativo|financeiro|comercial|marketing|tecnico|desenvolvimento, prioridade: baixa|normal|alta, prazo: AAAA-MM-DD, responsavel }.',
+    h: ({ body, quem }) => {
+      if (!String(body.titulo || '').trim()) falha(400, 'Informe o título.');
+      const id = inserir('tarefas', [...TAREFA_CAMPOS, 'criado_por'], { ...body, criado_por: quem.nome });
+      registrar(quem, 'tarefa criada', 'tarefas', id, body.titulo);
+      return buscar('tarefas', id);
+    } },
+  { m: 'PATCH', p: '/api/tarefas/:id', papel: 'operador', doc: 'Atualizar tarefa. status: a_fazer|fazendo|aguardando|feito.',
+    h: ({ body, params, quem }) => {
+      const extra = body.status === 'feito' ? ", concluido_em = datetime('now','localtime')" : body.status ? ', concluido_em = NULL' : '';
+      atualizar('tarefas', TAREFA_CAMPOS, params.id, body, `, atualizado_em = datetime('now','localtime')${extra}`);
+      if (body.status) registrar(quem, `tarefa: ${body.status.replace('_', ' ')}`, 'tarefas', params.id);
+      return buscar('tarefas', params.id);
+    } },
+  { m: 'DELETE', p: '/api/tarefas/:id', papel: 'operador', doc: 'Excluir tarefa.',
+    h: ({ params, quem }) => { const t = buscar('tarefas', params.id); db.prepare('DELETE FROM tarefas WHERE id = ?').run(t.id); registrar(quem, 'tarefa excluída', 'tarefas', t.id, t.titulo); return { ok: true }; } },
+
+  /* ---- calendário de conteúdo ---- */
+  { m: 'GET', p: '/api/conteudos', papel: 'leitura', doc: 'Listar conteúdos. Filtros: ?de=AAAA-MM-DD&ate=AAAA-MM-DD&status=&formato=.',
+    h: ({ q }) => db.prepare(`SELECT * FROM conteudos
+        WHERE (? = '' OR substr(publicar_em,1,10) >= ?) AND (? = '' OR substr(publicar_em,1,10) <= ?)
+          AND (? = '' OR status = ?) AND (? = '' OR formato = ?)
+        ORDER BY COALESCE(publicar_em, '9999'), id DESC`).all(q.de || '', q.de || '', q.ate || '', q.ate || '', q.status || '', q.status || '', q.formato || '', q.formato || '') },
+  { m: 'GET', p: '/api/conteudos/:id', papel: 'leitura', doc: 'Ver um conteúdo.', h: ({ params }) => buscar('conteudos', params.id) },
+  { m: 'POST', p: '/api/conteudos', papel: 'operador', doc: 'Criar conteúdo: { titulo, formato: post|carrossel|reels|story|video|motion|outro, canal: instagram|facebook|whatsapp|tiktok|youtube|site|outro, status: ideia|roteiro|producao|revisao|aprovado|agendado|publicado, publicar_em: "AAAA-MM-DD HH:MM", objetivo, roteiro, legenda, hashtags, link, observacoes }.',
+    h: ({ body, quem }) => {
+      if (!String(body.titulo || '').trim()) falha(400, 'Informe o título.');
+      const id = inserir('conteudos', [...CONTEUDO_CAMPOS, 'criado_por'], { ...body, criado_por: quem.nome });
+      registrar(quem, 'conteúdo criado', 'conteudos', id, body.titulo);
+      return buscar('conteudos', id);
+    } },
+  { m: 'PATCH', p: '/api/conteudos/:id', papel: 'operador', doc: 'Atualizar conteúdo ou mudar o status.',
+    h: ({ body, params, quem }) => {
+      atualizar('conteudos', CONTEUDO_CAMPOS, params.id, body, ", atualizado_em = datetime('now','localtime')");
+      if (body.status) registrar(quem, `conteúdo: ${body.status}`, 'conteudos', params.id);
+      return buscar('conteudos', params.id);
+    } },
+  { m: 'DELETE', p: '/api/conteudos/:id', papel: 'operador', doc: 'Excluir conteúdo.',
+    h: ({ params, quem }) => { const c = buscar('conteudos', params.id); db.prepare('DELETE FROM conteudos WHERE id = ?').run(c.id); registrar(quem, 'conteúdo excluído', 'conteudos', c.id, c.titulo); return { ok: true }; } },
+
   { m: 'GET', p: '/api/atividades', papel: 'leitura', doc: 'Histórico de ações no sistema (?limite=100).',
     h: ({ q }) => db.prepare('SELECT * FROM atividades ORDER BY id DESC LIMIT ?').all(Math.min(Number(q.limite) || 100, 1000)) },
 ];

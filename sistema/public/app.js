@@ -16,6 +16,7 @@ const dataBR = (d) => d ? d.slice(0, 10).split('-').reverse().join('/') : '';
 const mesAtual = () => new Date().toISOString().slice(0, 7);
 const mesAnterior = (r = mesAtual()) => { const [a, m] = r.split('-').map(Number); const d = new Date(a, m - 2, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 const mesSeguinte = (r = mesAtual()) => { const [a, m] = r.split('-').map(Number); const d = new Date(a, m, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const soDigitos = (s) => String(s || '').replace(/\D/g, '');
 const linkZap = (tel, msg) => {
   let d = soDigitos(tel);
@@ -32,6 +33,8 @@ const ICONES = {
   comercial: '<path d="M3 4h18l-7 9v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   assembleias: '<path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/>',
   config: '<path d="M19.14 12.94a7 7 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.7 8.87a.5.5 0 0 0 .12.61l2.03 1.58a7 7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.25 0 .45-.18.49-.42l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2"/>',
+  escritorio: '<path d="M9 4h6v2H9zM7 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2v3H7zm1 8.5 1.4-1.4 1.6 1.6 3.6-3.6L16 10.5l-5 5z"/>',
+  conteudos: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m6 4v8l6-4z"/>',
   mais: '<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>',
   busca: '<path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/>',
   baixar: '<path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/>',
@@ -51,6 +54,13 @@ const ROTULOS = {
   categoria: { fundador: 'Fundador', efetivo: 'Efetivo', colaborador: 'Colaborador' },
   etapas: { novo: 'Novos', contato: 'Em contato', proposta: 'Proposta enviada', documentos: 'Documentos', assembleia: 'Aguardando assembleia', convertido: 'Associado', perdido: 'Perdido' },
   papel: { admin: 'Administrador', operador: 'Operador', leitura: 'Somente leitura' },
+  area: { diretoria: 'Diretoria', administrativo: 'Administrativo', financeiro: 'Financeiro', comercial: 'Comercial', marketing: 'Marketing', tecnico: 'Técnico', desenvolvimento: 'Desenvolvimento' },
+  status_tarefa: { a_fazer: 'A fazer', fazendo: 'Fazendo', aguardando: 'Aguardando alguém', feito: 'Feito' },
+  prioridade: { alta: ['Alta', 'vermelho'], normal: ['Normal', 'azul'], baixa: ['Baixa', 'cinza'] },
+  formato: { post: 'Post', carrossel: 'Carrossel', reels: 'Reels', story: 'Story', video: 'Vídeo', motion: 'Motion', outro: 'Outro' },
+  canal: { instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', tiktok: 'TikTok', youtube: 'YouTube', site: 'Site', outro: 'Outro' },
+  status_conteudo: { ideia: 'Ideias', roteiro: 'Roteiro', producao: 'Em produção', revisao: 'Revisão', aprovado: 'Aprovado', agendado: 'Agendado', publicado: 'Publicado' },
+  canal_conversa: { whatsapp: 'WhatsApp', instagram: 'Instagram', telefone: 'Telefone', presencial: 'Presencial', email: 'E-mail', outro: 'Outro' },
 };
 const tag = (grupo, v) => { const r = ROTULOS[grupo][v] || [v, 'cinza']; return `<span class="tag tag--${r[1]}">${esc(r[0])}</span>`; };
 
@@ -165,6 +175,8 @@ const ROTAS = [
   [/^#\/comercial$/, telaComercial, 'comercial'],
   [/^#\/assembleias$/, telaAssembleias, 'assembleias'],
   [/^#\/assembleias\/(\d+)$/, telaAssembleia, 'assembleias'],
+  [/^#\/escritorio$/, telaEscritorio, 'escritorio'],
+  [/^#\/conteudos$/, telaConteudos, 'conteudos'],
   [/^#\/config$/, telaConfig, 'config'],
 ];
 
@@ -231,6 +243,7 @@ function iniciarApp() {
   const itens = [
     ['painel', 'Painel', '#/painel'], ['associados', 'Associados', '#/associados'], ['usinas', 'Usinas e rateio', '#/usinas'],
     ['faturamento', 'Cobranças', '#/faturamento'], ['comercial', 'Funil comercial', '#/comercial'], ['assembleias', 'Assembleias e atas', '#/assembleias'],
+    ['escritorio', 'Escritório e tarefas', '#/escritorio'], ['conteudos', 'Conteúdo e posts', '#/conteudos'],
     ['config', 'Configurações', '#/config'],
   ];
   $('#raiz').innerHTML = `
@@ -317,6 +330,12 @@ async function telaPainel(el) {
       }).join('')}
       ${novos ? `<div class="aviso">${novos} interessado(s) novo(s) esperando contato.</div>` : ''}
     </div>
+  </div>
+
+  <div class="grade g3 mt">
+    <a class="cartao kpi" href="#/escritorio" style="text-decoration:none"><span class="kpi__icone">${icone('escritorio')}</span><div class="kpi__rotulo">Tarefas abertas</div><div class="kpi__valor">${p.tarefas.abertas}</div><div class="kpi__extra" style="color:${p.tarefas.atrasadas ? 'var(--vermelho)' : 'inherit'}">${p.tarefas.atrasadas} atrasada(s)</div></a>
+    <a class="cartao kpi" href="#/comercial" style="text-decoration:none"><span class="kpi__icone">${icone('zap')}</span><div class="kpi__rotulo">Retornos para hoje</div><div class="kpi__valor">${p.retornos}</div><div class="kpi__extra">interessados esperando contato</div></a>
+    <a class="cartao kpi" href="#/conteudos" style="text-decoration:none"><span class="kpi__icone">${icone('conteudos')}</span><div class="kpi__rotulo">Posts nos próximos 7 dias</div><div class="kpi__valor">${p.conteudos.length}</div><div class="kpi__extra">${p.conteudos.filter((c) => !['agendado', 'publicado', 'aprovado'].includes(c.status)).length} ainda sem aprovação</div></a>
   </div>
 
   <div class="grade g-2-1 mt">
@@ -723,7 +742,10 @@ const CAMPOS_LEAD = [
   { nome: 'cidade', rotulo: 'Cidade', attrs: 'list="cidades-serra"' },
   { nome: 'valor_conta', rotulo: 'Conta de luz média (R$)', tipo: 'number' },
   { nome: 'email', rotulo: 'E-mail', tipo: 'email' },
+  { nome: 'instagram', rotulo: 'Instagram', ajuda: 'Ex.: @padariadaserra' },
   { nome: 'etapa', rotulo: 'Etapa', tipo: 'select', opcoes: Object.entries(ROTULOS.etapas) },
+  { nome: 'proximo_contato', rotulo: 'Próximo contato', tipo: 'date' },
+  { nome: 'responsavel', rotulo: 'Responsável', ajuda: 'Pessoa ou agente que cuida deste contato.' },
   { nome: 'origem', rotulo: 'Origem', tipo: 'select', opcoes: [['manual', 'Cadastro manual'], ['site', 'Site'], ['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['indicacao', 'Indicação'], ['evento', 'Evento']] },
   { nome: 'observacoes', rotulo: 'Observações', tipo: 'textarea', inteiro: true },
 ];
@@ -746,7 +768,8 @@ async function telaComercial(el) {
     const doGrupo = leads.filter((l) => l.etapa === e);
     return `<section class="coluna" data-etapa="${e}"><h3>${ROTULOS.etapas[e]} <span>${doGrupo.length}</span></h3>
       ${doGrupo.map((l) => `<article class="card-lead" draggable="${pode('operador')}" data-id="${l.id}" tabindex="0">
-        <strong>${esc(l.nome)}</strong><div class="sub">${esc(l.cidade || 'cidade?')} · ${esc(l.origem || '')}</div>
+        <strong>${esc(l.nome)}</strong><div class="sub">${esc(l.cidade || 'cidade?')} · ${esc(l.origem || '')}${l.instagram ? ` · ${esc(l.instagram)}` : ''}</div>
+        ${l.proximo_contato && !['convertido', 'perdido'].includes(l.etapa) ? `<div class="mt-p">${l.proximo_contato <= hojeISO() ? '<span class="tag tag--vermelho">retornar hoje</span>' : `<span class="tag tag--azul">retornar ${dataBR(l.proximo_contato)}</span>`}</div>` : ''}
         ${l.valor_conta ? `<div class="eco">Conta ${brl(l.valor_conta)} → economia ${brl(l.valor_conta * desc)}/mês</div>` : ''}</article>`).join('')}</section>`;
   }).join('')}</div>`;
   if ($('#novo', el)) $('#novo', el).onclick = () => abrirModal({ titulo: 'Novo interessado', corpo: formulario(CAMPOS_LEAD, { etapa: 'novo', origem: 'manual' }) + listaCidades,
@@ -778,9 +801,25 @@ function modalLead(l) {
     corpo: formulario(CAMPOS_LEAD, l) + listaCidades +
       `<div class="form-acoes" style="justify-content:flex-start;margin-top:14px">${zap ? `<a class="btn btn--zap btn--mini" href="${zap}" target="_blank" rel="noopener">${icone('zap')} Chamar no WhatsApp</a>` : ''}
        ${!l.associado_id && pode('operador') ? '<button type="button" class="btn btn--escuro btn--mini" id="converter">Transformar em associado</button>' : ''}
-       ${pode('admin') ? '<button type="button" class="btn btn--perigo btn--mini" id="excluir-lead">Excluir</button>' : ''}</div>`,
+       ${pode('admin') ? '<button type="button" class="btn btn--perigo btn--mini" id="excluir-lead">Excluir</button>' : ''}</div>
+      <div class="conversas"><h3>Conversas</h3>
+        ${pode('operador') ? `<div class="conversa-nova"><select class="entrada" id="conv-canal" aria-label="Canal">${Object.entries(ROTULOS.canal_conversa).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+          <input class="entrada" id="conv-resumo" placeholder="O que foi conversado?" aria-label="Resumo da conversa"><button type="button" class="btn btn--claro btn--mini" id="conv-salvar">Registrar</button></div>` : ''}
+        <ul class="linha-tempo" id="conv-lista"><li class="sub">Carregando…</li></ul></div>`,
     aoEnviar: async (f) => { await api(`/leads/${l.id}`, { metodo: 'PATCH', corpo: lerForm(f, CAMPOS_LEAD) }); aviso('Interessado atualizado.'); atualizarBadge(); recarregar(); },
   });
+  const carregarConversas = async () => {
+    const lista = await api(`/leads/${l.id}/interacoes`);
+    $('#conv-lista', form).innerHTML = lista.length ? lista.map((i) => `<li><b>${esc(ROTULOS.canal_conversa[i.canal] || i.canal)}</b> — ${esc(i.resumo)}<div class="sub">${esc(i.autor || '')} · ${dataBR(i.quando)} ${i.quando.slice(11, 16)}</div></li>`).join('') : '<li class="sub">Nenhuma conversa registrada.</li>';
+  };
+  carregarConversas();
+  const convSalvar = $('#conv-salvar', form);
+  if (convSalvar) convSalvar.onclick = async () => {
+    const resumo = $('#conv-resumo', form).value.trim();
+    if (!resumo) { $('#conv-resumo', form).focus(); return; }
+    try { await api(`/leads/${l.id}/interacoes`, { metodo: 'POST', corpo: { canal: $('#conv-canal', form).value, resumo } }); $('#conv-resumo', form).value = ''; carregarConversas(); aviso('Conversa registrada.'); }
+    catch (er) { aviso(er.message, true); }
+  };
   const conv = $('#converter', form);
   if (conv) conv.onclick = async () => {
     fechar();
@@ -868,6 +907,148 @@ async function telaAssembleia(el, id) {
   };
 }
 
+/* ================= quadro genérico (arrastar entre colunas) ================= */
+function quadro(el, { colunas, rotulos, itens, campo, cartao, aoAbrir, aoMover }) {
+  const alvo = $('.kanban', el);
+  alvo.innerHTML = colunas.map((c) => {
+    const grupo = itens.filter((i) => i[campo] === c);
+    return `<section class="coluna" data-col="${c}"><h3>${esc(rotulos[c])} <span>${grupo.length}</span></h3>
+      ${grupo.map((i) => `<article class="card-lead" draggable="${pode('operador')}" data-id="${i.id}" tabindex="0">${cartao(i)}</article>`).join('')}</section>`;
+  }).join('');
+  $$('.card-lead', alvo).forEach((c) => {
+    const item = itens.find((i) => String(i.id) === c.dataset.id);
+    c.onclick = () => aoAbrir(item);
+    c.onkeydown = (e) => { if (e.key === 'Enter') aoAbrir(item); };
+    c.ondragstart = (e) => { e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('arrastando'); };
+    c.ondragend = () => c.classList.remove('arrastando');
+  });
+  $$('.coluna', alvo).forEach((col) => {
+    col.ondragover = (e) => { e.preventDefault(); col.classList.add('sobre'); };
+    col.ondragleave = () => col.classList.remove('sobre');
+    col.ondrop = async (e) => {
+      e.preventDefault(); col.classList.remove('sobre');
+      try { await aoMover(e.dataTransfer.getData('text/plain'), col.dataset.col); } catch (er) { aviso(er.message, true); }
+    };
+  });
+}
+
+/* ================= ESCRITÓRIO (tarefas) ================= */
+const CAMPOS_TAREFA = [
+  { nome: 'titulo', rotulo: 'O que precisa ser feito', obrigatorio: true, inteiro: true },
+  { nome: 'area', rotulo: 'Área', tipo: 'select', opcoes: Object.entries(ROTULOS.area) },
+  { nome: 'responsavel', rotulo: 'Responsável', ajuda: 'Pessoa ou agente de IA.' },
+  { nome: 'prioridade', rotulo: 'Prioridade', tipo: 'select', opcoes: Object.entries(ROTULOS.prioridade).map(([k, v]) => [k, v[0]]) },
+  { nome: 'prazo', rotulo: 'Prazo', tipo: 'date' },
+  { nome: 'status', rotulo: 'Situação', tipo: 'select', opcoes: Object.entries(ROTULOS.status_tarefa) },
+  { nome: 'descricao', rotulo: 'Detalhes', tipo: 'textarea', inteiro: true },
+];
+
+function modalTarefa(t, aoSalvar) {
+  const { form, fechar } = abrirModal({
+    titulo: t ? 'Tarefa' : 'Nova tarefa',
+    texto: t ? `Criada por ${esc(t.criado_por || '—')} em ${dataBR(t.criado_em)}${t.concluido_em ? ` · concluída em ${dataBR(t.concluido_em)}` : ''}` : 'Tarefas aparecem para a equipe e para os agentes do escritório de IA.',
+    corpo: formulario(CAMPOS_TAREFA, t || { area: 'administrativo', prioridade: 'normal', status: 'a_fazer' }) +
+      (t && pode('operador') ? '<div class="form-acoes" style="justify-content:flex-start;margin-top:14px"><button type="button" class="btn btn--perigo btn--mini" id="excluir-tarefa">Excluir</button></div>' : ''),
+    botao: pode('operador') ? 'Salvar' : '',
+    aoEnviar: async (f) => {
+      const d = lerForm(f, CAMPOS_TAREFA);
+      if (t) await api(`/tarefas/${t.id}`, { metodo: 'PATCH', corpo: d }); else await api('/tarefas', { metodo: 'POST', corpo: d });
+      aviso('Tarefa salva.'); aoSalvar();
+    },
+  });
+  const exc = $('#excluir-tarefa', form);
+  if (exc) exc.onclick = async () => { await api(`/tarefas/${t.id}`, { metodo: 'DELETE' }); fechar(); aviso('Tarefa excluída.'); aoSalvar(); };
+}
+
+async function telaEscritorio(el) {
+  const area = estado.cache['area-tarefa'] || '';
+  const todas = await api('/tarefas' + (area ? `?area=${area}` : ''));
+  const hoje = hojeISO();
+  const atrasadas = todas.filter((t) => t.status !== 'feito' && t.prazo && t.prazo < hoje).length;
+  el.innerHTML = `
+  <div class="topo"><div><h1>Escritório e tarefas</h1><p>O que a equipe e os agentes de IA estão fazendo. Arraste os cartões para mudar a situação.</p></div>
+    <div class="topo__acoes"><select class="entrada" id="filtro-area" style="width:auto" aria-label="Área"><option value="">Todas as áreas</option>${Object.entries(ROTULOS.area).map(([k, v]) => `<option value="${k}" ${k === area ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    ${pode('operador') ? `<button class="btn btn--primario" id="nova">${icone('mais')} Nova tarefa</button>` : ''}</div></div>
+  ${atrasadas ? `<div class="aviso" style="margin-bottom:18px">${atrasadas} tarefa(s) com prazo vencido.</div>` : ''}
+  <div class="kanban"></div>`;
+  const recarregarAqui = () => telaEscritorio(el);
+  quadro(el, {
+    colunas: Object.keys(ROTULOS.status_tarefa), rotulos: ROTULOS.status_tarefa, itens: todas, campo: 'status',
+    cartao: (t) => `<strong>${esc(t.titulo)}</strong><div class="sub">${esc(ROTULOS.area[t.area])}${t.responsavel ? ` · ${esc(t.responsavel)}` : ''}</div>
+      <div class="mt-p">${tag('prioridade', t.prioridade)} ${t.prazo ? `<span class="tag ${t.status !== 'feito' && t.prazo < hoje ? 'tag--vermelho' : 'tag--cinza'}">${dataBR(t.prazo)}</span>` : ''}</div>`,
+    aoAbrir: (t) => modalTarefa(t, recarregarAqui),
+    aoMover: async (id, status) => { await api(`/tarefas/${id}`, { metodo: 'PATCH', corpo: { status } }); recarregarAqui(); },
+  });
+  $('#filtro-area', el).onchange = (e) => { estado.cache['area-tarefa'] = e.target.value; recarregarAqui(); };
+  if ($('#nova', el)) $('#nova', el).onclick = () => modalTarefa(null, recarregarAqui);
+}
+
+/* ================= CONTEÚDO (marketing) ================= */
+const CAMPOS_CONTEUDO = [
+  { nome: 'titulo', rotulo: 'Tema do conteúdo', obrigatorio: true, inteiro: true },
+  { nome: 'formato', rotulo: 'Formato', tipo: 'select', opcoes: Object.entries(ROTULOS.formato) },
+  { nome: 'canal', rotulo: 'Onde publicar', tipo: 'select', opcoes: Object.entries(ROTULOS.canal) },
+  { nome: 'status', rotulo: 'Situação', tipo: 'select', opcoes: Object.entries(ROTULOS.status_conteudo) },
+  { nome: 'publicar_em', rotulo: 'Data e hora da publicação', tipo: 'datetime-local' },
+  { nome: 'objetivo', rotulo: 'Objetivo', inteiro: true, ajuda: 'Ex.: explicar como funciona a cota, atrair interessados de Ubajara.' },
+  { nome: 'roteiro', rotulo: 'Roteiro ou texto das telas', tipo: 'textarea', inteiro: true },
+  { nome: 'legenda', rotulo: 'Legenda', tipo: 'textarea', inteiro: true },
+  { nome: 'hashtags', rotulo: 'Hashtags', inteiro: true },
+  { nome: 'link', rotulo: 'Link da arte, vídeo ou post publicado', inteiro: true },
+  { nome: 'observacoes', rotulo: 'Observações', tipo: 'textarea', inteiro: true },
+];
+
+function modalConteudo(c, aoSalvar) {
+  const valores = c ? { ...c, publicar_em: c.publicar_em ? c.publicar_em.replace(' ', 'T').slice(0, 16) : '' } : { formato: 'post', canal: 'instagram', status: 'ideia' };
+  const { form, fechar } = abrirModal({
+    titulo: c ? c.titulo : 'Novo conteúdo',
+    texto: c ? `Criado por ${esc(c.criado_por || '—')} em ${dataBR(c.criado_em)}` : 'Ideias, roteiros e posts agendados ficam no mesmo calendário para a equipe e o agente de marketing.',
+    corpo: formulario(CAMPOS_CONTEUDO, valores) +
+      (c ? `<div class="form-acoes" style="justify-content:flex-start;margin-top:14px">${c.legenda ? '<button type="button" class="btn btn--claro btn--mini" id="copiar-legenda">Copiar legenda</button>' : ''}${pode('operador') ? '<button type="button" class="btn btn--perigo btn--mini" id="excluir-conteudo">Excluir</button>' : ''}</div>` : ''),
+    botao: pode('operador') ? 'Salvar' : '',
+    aoEnviar: async (f) => {
+      const d = lerForm(f, CAMPOS_CONTEUDO);
+      if (d.publicar_em) d.publicar_em = d.publicar_em.replace('T', ' ');
+      if (c) await api(`/conteudos/${c.id}`, { metodo: 'PATCH', corpo: d }); else await api('/conteudos', { metodo: 'POST', corpo: d });
+      aviso('Conteúdo salvo.'); aoSalvar();
+    },
+  });
+  const cop = $('#copiar-legenda', form);
+  if (cop) cop.onclick = () => { navigator.clipboard.writeText([c.legenda, c.hashtags].filter(Boolean).join('\n\n')); aviso('Legenda copiada.'); };
+  const exc = $('#excluir-conteudo', form);
+  if (exc) exc.onclick = async () => { await api(`/conteudos/${c.id}`, { metodo: 'DELETE' }); fechar(); aviso('Conteúdo excluído.'); aoSalvar(); };
+}
+
+async function telaConteudos(el) {
+  const todos = await api('/conteudos');
+  const hoje = hojeISO();
+  const limite = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+  const proximos = todos.filter((c) => c.publicar_em && c.publicar_em.slice(0, 10) >= hoje && c.publicar_em.slice(0, 10) <= limite && c.status !== 'publicado');
+  const semana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  el.innerHTML = `
+  <div class="topo"><div><h1>Conteúdo e posts</h1><p>Do banco de ideias ao post publicado. Arraste os cartões conforme o trabalho anda.</p></div>
+    <div class="topo__acoes">${pode('operador') ? `<button class="btn btn--primario" id="novo">${icone('mais')} Novo conteúdo</button>` : ''}</div></div>
+  <div class="cartao" style="margin-bottom:18px">
+    <div class="cartao__titulo"><div><h2>Próximos 14 dias</h2><p>O que está programado para sair.</p></div></div>
+    ${proximos.length ? `<div class="agenda">${proximos.map((c) => { const d = new Date(c.publicar_em.replace(' ', 'T'));
+      return `<button type="button" class="agenda__item" data-id="${c.id}"><span class="agenda__dia"><b>${String(d.getDate()).padStart(2, '0')}</b>${semana[d.getDay()]}</span>
+        <span><strong>${esc(c.titulo)}</strong><span class="sub">${esc(ROTULOS.formato[c.formato])} · ${esc(ROTULOS.canal[c.canal])} · ${c.publicar_em.slice(11, 16)}</span></span>
+        <span class="tag ${['aprovado', 'agendado'].includes(c.status) ? 'tag--verde' : 'tag--laranja'}">${esc(ROTULOS.status_conteudo[c.status])}</span></button>`; }).join('')}</div>`
+      : '<p class="sub">Nada programado. Peça ideias ao agente de marketing ou crie um conteúdo.</p>'}
+  </div>
+  <div class="kanban"></div>`;
+  const recarregarAqui = () => telaConteudos(el);
+  quadro(el, {
+    colunas: Object.keys(ROTULOS.status_conteudo), rotulos: ROTULOS.status_conteudo, itens: todos, campo: 'status',
+    cartao: (c) => `<strong>${esc(c.titulo)}</strong><div class="sub">${esc(ROTULOS.formato[c.formato])} · ${esc(ROTULOS.canal[c.canal])}</div>
+      ${c.publicar_em ? `<div class="mt-p"><span class="tag tag--azul">${dataBR(c.publicar_em)} ${c.publicar_em.slice(11, 16)}</span></div>` : ''}`,
+    aoAbrir: (c) => modalConteudo(c, recarregarAqui),
+    aoMover: async (id, status) => { await api(`/conteudos/${id}`, { metodo: 'PATCH', corpo: { status } }); recarregarAqui(); },
+  });
+  $$('.agenda__item', el).forEach((b) => b.onclick = () => modalConteudo(todos.find((c) => String(c.id) === b.dataset.id), recarregarAqui));
+  if ($('#novo', el)) $('#novo', el).onclick = () => modalConteudo(null, recarregarAqui);
+}
+
 /* ================= CONFIGURAÇÕES ================= */
 async function telaConfig(el, _x, aba) {
   aba = aba || estado.cache['aba-config'] || 'associacao';
@@ -944,11 +1125,26 @@ async function telaConfig(el, _x, aba) {
       <div class="tabela-wrap">${chaves.length ? `<table class="tabela"><thead><tr><th>Nome</th><th>Início</th><th>Acesso</th><th>Último uso</th><th></th></tr></thead><tbody>
       ${chaves.map((c) => `<tr><td class="forte">${esc(c.nome)}</td><td><code>${esc(c.prefixo)}…</code></td><td>${esc(ROTULOS.papel[c.papel])}</td><td>${c.ultimo_uso ? dataBR(c.ultimo_uso) : 'nunca'}</td>
       <td class="acoes">${c.ativo ? `<button class="btn btn--perigo btn--mini" data-revogar="${c.id}">Revogar</button>` : '<span class="tag tag--cinza">Revogada</span>'}</td></tr>`).join('')}</tbody></table>` : vazio('Nenhuma chave', 'Crie uma chave para conectar um agente de IA.')}</div></div>
-      <div class="cartao"><div class="cartao__titulo"><h2>Como conectar</h2></div>
+      <div><div class="cartao kpi--destaque cartao--escuro"><div class="cartao__titulo"><div><h2>Escritório de IA</h2><p>Cria uma chave para cada um dos 6 agentes do OpenBot de uma vez e gera o arquivo de conexão.</p></div></div>
+        <button class="btn btn--primario" id="chaves-escritorio">${icone('raio')} Criar chaves do escritório</button>
+        <p class="sub mt" style="color:inherit;opacity:.75">Se já existirem, as chaves antigas dos agentes são revogadas e trocadas por novas.</p></div>
+      <div class="cartao mt"><div class="cartao__titulo"><h2>Como conectar</h2></div>
         <p class="sub" style="margin-bottom:10px">Toda a API está descrita no padrão OpenAPI, que agentes de IA conseguem ler sozinhos.</p>
         <p><a class="btn btn--claro btn--mini" href="/api/openapi.json" target="_blank">${icone('baixar')} openapi.json</a></p>
         <p class="sub mt">Envie a chave no cabeçalho:<br><code>Authorization: Bearer ibi_…</code></p>
-        <p class="sub mt">Formulário do site: <code>POST /api/publico/interesse</code> cria um interessado no funil sem precisar de chave.</p></div></div>`;
+        <p class="sub mt">Formulário do site: <code>POST /api/publico/interesse</code> cria um interessado no funil sem precisar de chave.</p></div></div></div>`;
+    $('#chaves-escritorio', el).onclick = async () => {
+      if (!(await confirmar('Criar as chaves do escritório de IA?', 'Serão criadas 6 chaves, uma por agente. Chaves antigas dos agentes deixam de funcionar.', 'Criar chaves', false))) return;
+      try {
+        const r = await api('/chaves/escritorio', { metodo: 'POST' });
+        const arquivo = JSON.stringify(r, null, 2);
+        const url = URL.createObjectURL(new Blob([arquivo], { type: 'application/json' }));
+        abrirModal({ titulo: 'Baixe o arquivo de conexão agora', botao: '',
+          texto: 'As chaves só aparecem desta vez. Salve o arquivo como <b>agentes.json</b> na pasta <b>.ibiapaba</b> dentro da sua pasta de usuário (ex.: C:\\Users\\seu-nome\\.ibiapaba\\agentes.json). Não envie esse arquivo para ninguém.',
+          corpo: `<a class="btn btn--primario" href="${url}" download="agentes.json">${icone('baixar')} Baixar agentes.json</a>` });
+        telaConfig(el, null, 'integracoes');
+      } catch (er) { aviso(er.message, true); }
+    };
     $('#nova-chave', el).onclick = () => {
       const campos = [{ nome: 'nome', rotulo: 'Nome da integração', obrigatorio: true, padrao: 'Escritório de IA' }, { nome: 'papel', rotulo: 'Acesso', tipo: 'select', opcoes: [['leitura', 'Somente leitura'], ['operador', 'Operador (pode cadastrar e atualizar)'], ['admin', 'Administrador']] }];
       abrirModal({ titulo: 'Nova chave de API', texto: 'Dê só o acesso necessário. Comece com "Somente leitura".', corpo: formulario(campos), botao: 'Criar chave',

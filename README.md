@@ -7,6 +7,7 @@ Site público e sistema interno de gestão da **Associação Ibiapaba Solar** (C
 | `site/` | Site público (HTML, CSS e JS estáticos, mapa 3D da Serra e simulador de economia) |
 | `sistema/` | Sistema interno: associados, usinas, rateio, cobranças, funil comercial, assembleias e atas |
 | `deploy/` | Arquivos para colocar tudo na VPS com HTTPS |
+| `escritorio-ia/` | Os 6 agentes do escritório de IA no OpenBot (técnico, administrativo, financeiro, comercial, marketing e desenvolvedor) |
 
 ---
 
@@ -20,6 +21,8 @@ Site público e sistema interno de gestão da **Associação Ibiapaba Solar** (C
 - **Cobranças**: gera a contribuição do mês de cada UC a partir da geração e do percentual dela, dá baixa no pagamento, monta a mensagem de cobrança no WhatsApp e exporta a planilha.
 - **Funil comercial**: quadro com os interessados (do site, do WhatsApp e de indicações). Basta arrastar o cartão de uma etapa para outra; quando fecha, um clique transforma o interessado em associado.
 - **Assembleias e atas**: inclui os associados a admitir e o percentual de cada um e gera a **ata no modelo da associação**, com os percentuais por extenso e o demonstrativo das usinas. Quando a assembleia é registrada como realizada, os associados ficam ativos e as cotas entram no rateio a partir do mês seguinte.
+- **Escritório e tarefas**: quadro com as tarefas de cada área, da equipe e dos agentes de IA, com prazo e prioridade.
+- **Conteúdo e posts**: calendário de marketing, da ideia ao post publicado, com roteiro, legenda e aprovação.
 - **Configurações**: dados da associação e da diretoria, regras de cobrança, usuários com 3 níveis de acesso, chaves de API e histórico de tudo o que foi feito.
 
 ### Rodar no computador

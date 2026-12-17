@@ -176,11 +176,68 @@ CREATE TABLE IF NOT EXISTS atividades (
   detalhe TEXT
 );
 
+-- Conversas com cada interessado (CRM).
+CREATE TABLE IF NOT EXISTS lead_interacoes (
+  id INTEGER PRIMARY KEY,
+  lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+  quando TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  canal TEXT NOT NULL DEFAULT 'whatsapp' CHECK (canal IN ('whatsapp','instagram','telefone','presencial','email','outro')),
+  resumo TEXT NOT NULL,
+  autor TEXT
+);
+
+-- Tarefas do escritório (pessoas e agentes de IA).
+CREATE TABLE IF NOT EXISTS tarefas (
+  id INTEGER PRIMARY KEY,
+  titulo TEXT NOT NULL,
+  descricao TEXT,
+  area TEXT NOT NULL DEFAULT 'administrativo' CHECK (area IN ('diretoria','administrativo','financeiro','comercial','marketing','tecnico','desenvolvimento')),
+  status TEXT NOT NULL DEFAULT 'a_fazer' CHECK (status IN ('a_fazer','fazendo','aguardando','feito')),
+  prioridade TEXT NOT NULL DEFAULT 'normal' CHECK (prioridade IN ('baixa','normal','alta')),
+  prazo TEXT,                              -- AAAA-MM-DD
+  responsavel TEXT,
+  criado_por TEXT,
+  criado_em TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  atualizado_em TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  concluido_em TEXT
+);
+
+-- Calendário de conteúdo (marketing).
+CREATE TABLE IF NOT EXISTS conteudos (
+  id INTEGER PRIMARY KEY,
+  titulo TEXT NOT NULL,
+  formato TEXT NOT NULL DEFAULT 'post' CHECK (formato IN ('post','carrossel','reels','story','video','motion','outro')),
+  canal TEXT NOT NULL DEFAULT 'instagram' CHECK (canal IN ('instagram','facebook','whatsapp','tiktok','youtube','site','outro')),
+  status TEXT NOT NULL DEFAULT 'ideia' CHECK (status IN ('ideia','roteiro','producao','revisao','aprovado','agendado','publicado')),
+  publicar_em TEXT,                        -- AAAA-MM-DD HH:MM
+  objetivo TEXT,
+  roteiro TEXT,
+  legenda TEXT,
+  hashtags TEXT,
+  link TEXT,
+  observacoes TEXT,
+  criado_por TEXT,
+  criado_em TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  atualizado_em TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_tarefas_status ON tarefas(status);
+CREATE INDEX IF NOT EXISTS idx_conteudos_data ON conteudos(publicar_em);
+CREATE INDEX IF NOT EXISTS idx_interacoes_lead ON lead_interacoes(lead_id);
 CREATE INDEX IF NOT EXISTS idx_unidades_assoc ON unidades(associado_id);
 CREATE INDEX IF NOT EXISTS idx_cotas_usina ON cotas(usina_id);
 CREATE INDEX IF NOT EXISTS idx_faturas_ref ON faturas(referencia);
 CREATE INDEX IF NOT EXISTS idx_atividades_quando ON atividades(quando);
 `);
+
+// Colunas novas em bancos que já existiam.
+function garantirColuna(tabela, coluna, tipo) {
+  const tem = db.prepare(`PRAGMA table_info(${tabela})`).all().some((c) => c.name === coluna);
+  if (!tem) db.exec(`ALTER TABLE ${tabela} ADD COLUMN ${coluna} ${tipo}`);
+}
+garantirColuna('leads', 'instagram', 'TEXT');
+garantirColuna('leads', 'proximo_contato', 'TEXT');   // AAAA-MM-DD
+garantirColuna('leads', 'responsavel', 'TEXT');
 
 // Configurações padrão: dados do cartão CNPJ e das atas enviadas.
 const PADRAO = {

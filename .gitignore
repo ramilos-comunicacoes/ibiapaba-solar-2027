@@ -8,3 +8,6 @@ PRIMEIRO_ACESSO.txt
 *.env
 node_modules/
 .claude/settings.local.json
+
+# Chaves dos agentes de IA
+agentes.json
