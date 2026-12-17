@@ -177,7 +177,7 @@ const servidor = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
     if (url.pathname.startsWith('/api/')) return await tratarApi(req, res, url);
-    if (req.method !== 'GET') throw new Erro(405, 'Método não permitido.');
+    if (req.method !== 'GET' && req.method !== 'HEAD') throw new Erro(405, 'Método não permitido.');
     servirArquivo(res, url);
   } catch (e) {
     const status = e instanceof Erro ? e.status : 500;
