@@ -86,6 +86,14 @@ sudo bash /opt/ibiapaba-solar/deploy/instalar.sh
 
 O script instala o Node 22, cria o serviço `ibiapaba-gestao`, adiciona os dois sites no nginx, pede o certificado HTTPS (o certbot pergunta um e-mail para avisos) e agenda o backup diário. No fim, ele mostra o login do primeiro acesso.
 
+**Para definir o administrador principal** (e-mail e senha) e os CPFs da diretoria, rode na VPS:
+
+```bash
+sudo bash /opt/ibiapaba-solar/deploy/admin.sh
+```
+
+A senha é digitada sem aparecer na tela e nunca fica gravada no GitHub. O mesmo comando serve para recuperar o acesso se a senha for esquecida.
+
 **Para atualizar** depois de mudanças no GitHub, rode o mesmo comando `sudo bash /opt/ibiapaba-solar/deploy/instalar.sh`.
 
 A porta 3080 **não** deve ficar aberta para a internet: só o nginx fala com ela. Se a VPS não tiver nginx, use `deploy/Caddyfile` no lugar.
