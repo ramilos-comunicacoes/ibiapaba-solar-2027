@@ -11,6 +11,26 @@ description: Acompanhar a geração das usinas solares da Ibiapaba Solar, achar 
 - `GET /api/usinas/{id}?referencia=AAAA-MM`: rateio do mês, cotas agendadas e `leituras` (geração mês a mês).
 - Registrar geração: `PUT /api/usinas/{id}/leituras` com `{ "referencia": "AAAA-MM", "geracao_kwh": 12345, "observacoes": "fonte: app do inversor" }`.
 
+## Portal da Enel Ceará
+
+A associação tem login de empresa na área do cliente da Enel Ceará (site enel.com.br, estado Ceará). O login fica **no Vault do OpenBot** (item "Enel Ceará"): o OpenBot preenche a senha na página e você nunca a vê nem a escreve. Se o login não estiver no Vault, peça ao usuário para salvar; **nunca peça a senha no chat**.
+
+O que consultar (só leitura):
+
+- **UCs geradoras** (as usinas): energia injetada no mês, saldo de créditos e situação da conexão.
+- **Faturas** das UCs da associação: valor, vencimento e se há débito (débito pode levar a corte e parar a usina).
+- **Rateio / lista de beneficiárias** cadastrada: tem que bater com as cotas vigentes no sistema.
+- Avisos de **desligamento programado** e protocolos abertos.
+
+Como trabalhar:
+
+1. Abra o portal no navegador do agente, entre com o login do Vault e vá às UCs da associação.
+2. Leve os números para o sistema: geração/injeção em `PUT /api/usinas/{id}/leituras` com `observacoes: "fonte: portal Enel"`.
+3. Divergência de rateio, fatura vencida, desligamento ou queda de injeção: crie tarefa (`area: tecnico` ou `administrativo`, `prioridade: alta`) e avise o usuário.
+4. Baixe faturas em PDF só quando pedirem, e guarde no Drive da associação, na pasta da usina.
+
+Nunca no portal: trocar senha ou e-mail, alterar cadastro, pedir religação/desligamento, mudar rateio, aceitar termos, contratar serviço ou pagar algo. Isso é com a diretoria. Se aparecer CAPTCHA ou código de verificação, pare e peça ao usuário.
+
 ## Conta rápida do esperado
 
 - Produção de referência na Serra da Ibiapaba: **cerca de 120 a 140 kWh por kWp por mês** (mais no 2º semestre, que é seco; menos de fevereiro a maio, época de chuva e neblina).
